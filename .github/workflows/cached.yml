@@ -1,0 +1,15 @@
+name: Cached Workflow
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Cache dependencies
+      uses: actions/cache@v4
+      id: cache
+      with:
+        path: ~/.cache/pip
+        key: cache-2623029
+    - name: prime-cache-2623029
+      run: echo "Cache hit - ${{ steps.cache.outputs.cache-hit }}"
